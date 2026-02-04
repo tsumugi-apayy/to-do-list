@@ -1,0 +1,398 @@
+/* Reset Margin & Base Styles */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container */
+.container{
+    background: lightgray;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+}
+
+/* Header */
+h1{
+    color: #333;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+/* Date Display */
+.date-display{
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 25px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+/* Input Section */
+.input-section{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+#todoInput{
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+#todoInput:focus{
+    outline: none;
+    border-color: #667eea;
+}
+
+.frequency-select{
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    min-width: 120px;
+}
+
+.frequency-select:focus{
+    outline: none;
+    border-color: #667eea;
+}
+
+#addBtn{
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+#addBtn:hover{
+    background: #5568d3;
+}
+
+/* Tab Section */
+.tab-section{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tab-btn{
+    padding: 8px 16px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.tab-btn.active{
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.tab-btn:hover{
+    border-color: #667eea;
+}
+
+/* Filter Section */
+.filter-section{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filter-btn{
+    padding: 8px 16px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.filter-btn.active{
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.filter-btn:hover{
+    border-color: #28a745;
+}
+
+/* To-Do List */
+#todoList{
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.tod0-item{
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    animation: slideIn 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.todo-item[data-frequency="daily"]{
+    border-left-color: #ffc107;
+}
+
+.todo-item[data-frequency="weekly"]{
+    border-left-color: #17a2b8;
+}
+
+.todo-item[data-frequency="monthly"]{
+    border-left-color: #e83e8c;
+}
+
+.todo-item[data-frequency="once"]{
+    border-left-color: #6c757d;
+}
+
+@keyframes slideIn{
+    from{
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.todo-item:hover{
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.todo-item.completed{
+    opacity: 0.6;
+}
+
+.tod0-item.todo-item.completed .todo-text{
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* To-Do Item Elements */
+.checkbox{
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #667eea;
+    flex-shrink: 0;
+}
+
+.todo-content{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.todo-text{
+    font-size: 16px;
+    color: #333;
+    word-break: break-word;
+}
+
+.todo-badge{
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    width: fit-content;
+}
+
+.badge-daily{
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-weekly{
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.badge-monthly{
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.badge-once{
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+.delete-btn{
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+    flex-shrink: 0;
+}
+
+.delete-btn:hover{
+    background: #ff5252;
+}
+
+/* Empty State */
+.empty-state{
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 16px;
+}
+
+/* Statistics */
+.stats{
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #666;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Info Box */
+.info-box{
+    margin-top: 10px;
+    padding: 15px;
+    background: #e7f3ff;
+    border-radius: 8px;
+    border-left: 4px solid #2196F3;
+}
+
+.info-box p{
+    margin-bottom: 8px;
+    color: #1976D2;
+}
+
+.info-box ul{
+    margin-left: 20px;
+}
+
+.info-box li{
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+/* Scrollbar Styling */
+#todoList::-webkit-scrollbar{
+    width: 8px;
+}
+
+#todoList::-webkit-scrollbar-track{
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#todoList::-webkit-scrollbar-thumb{
+    background: #888;
+    border-radius: 10px;
+}
+
+#todoList::-webkit-scrollbar-thumb:hover{
+    background: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 600px){
+    .container{
+    padding: 20px;
+}
+
+h1{
+    font-size: 1.5em;
+}
+
+.input-section{
+    flex-direction: column;
+}
+
+#todoInput,
+.frequency-select,
+#addBtn{
+    width: 100%;
+}
+
+.tab-section,
+.filter-section{
+    gap: 6px;
+}
+
+.tab-btn,
+.filter-btn{
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.todo-item{
+    padding: 12px;
+    gap: 8px;
+}
+
+.delete-btn{
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.stats{
+    flex-direction: column;
+    gap: 5px;
+}
+}

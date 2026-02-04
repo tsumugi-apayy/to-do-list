@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en, id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Icon Tab -->
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/906/906334.png" type="image/x-icon">
+</head>
+
+<body>
+    <div class="container">
+        <h1>📝 To-Do List</h1>
+
+        <div class="date-display" id="dateDisplay"></div>
+
+        <div class="input-section">
+            <input
+                type="text"
+                id="todoInput"
+                placeholder="Add new task..."
+                autocomplete="off"
+            >
+
+            <select id="frequencySelect" class="frequency-select">
+                <option value="once">Sekali</option>
+                <option value="daily">Harian</option>
+                <option value="weekly">Mingguan</option>
+                <option value="Monthly">Bulanan</option>
+            </select>
+
+            <button id="addBtn">Add</button>
+        </div>
+
+        <!-- Navigation -->
+         <div class="tab-section">
+            <button class="tab-btn active" data-tab="all">Semua</button>
+            <button class="tab-btn" data-tab="all">Sekali</button>
+            <button class="tab-btn" data-tab="all">Harian</button>
+            <button class="tab-btn" data-tab="all">Mingguan</button>
+            <button class="tab-btn" data-tab="all">Bulanan</button>
+         </div>
+
+         <!-- Filter Section -->
+          <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="active">Aktif</button>
+            <button class="filter-btn" data-filter="completed">Selesai</button>
+          </div>
+
+          <ul id="todoList"></ul>
+
+          <div class="stats">
+            <span id="totalTasks">Total : 0</span>
+            <span id="completedTasks">Selesai: 0</span>
+            <span id="streakInfo"></span>
+          </div>
+
+          <div class="info-box">
+            <p><strong></strong>💡 Tips:</p>
+            <ul>
+                <li><strong>Harian:</strong> Reset setiap hari pukul 00:00</li>
+                <li><strong>Mingguan:</strong> Reset setiap Senin</li>
+                <li><strong>Bulanan:</strong> Reset setiap tanggal 1</li>
+                <li><strong>Sekali:</strong> Tugas yang tidak berulang</li>
+            </ul>
+          </div>
+    </div>
+
+    <!-- Javascript -->
+     <script src="script.js"></script>
+</body>
+</html>
